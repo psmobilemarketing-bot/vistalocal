@@ -48,6 +48,8 @@ form .btn{margin-top:20px}
 footer{background:var(--navy);color:#c9d6e2;text-align:center;padding:40px 24px;font-size:15px}
 footer a{color:var(--gold)}
 
+#google_translate_element select{font-size:15px;padding:8px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#fff;min-height:44px}
+#google_translate_element select option{color:#111}
 @media (max-width:640px){
   body{font-size:17px}
   header{padding:12px 16px;justify-content:center;text-align:center}
@@ -83,6 +85,7 @@ footer a{color:var(--gold)}
     <a href="#volunteer">Volunteer</a>
     <a href="#contact">Contact</a>
     <a class="btn" href="#investors">Investor Brief</a>
+    <span id="google_translate_element" aria-label="Translate this page / Traducir esta página"></span>
   </nav>
 </header>
 
@@ -209,5 +212,10 @@ footer a{color:var(--gold)}
   <p>Not an official City of Vista system. · <a href="mailto:patricia@vistalocal.zone">patricia@vistalocal.zone</a> · (760) 595-9311</p>
   <p>© 2026 Vista Rising</p>
 </footer>
+
+<script>
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,es',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},'google_translate_element');}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
