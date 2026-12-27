@@ -88,21 +88,22 @@ footer a{color:var(--gold)}
     <div class="stat"><b>620</b>Certified California tracts</div>
   </div>
   <div class="video-ph">
-    <b>Patricia's briefing video — re-render in progress</b>
-    <p>The previous video carried the wrong branding, so it is not shown here. A new Vista Rising video with Patricia will take this spot.</p>
+    <b>Patricia's briefing video</b>
+    <p>A short Vista Rising briefing from Patricia will appear here soon.</p>
   </div>
 </section>
 
 <section id="voice">
   <h2>Community Voice</h2>
   <p class="lead">If you set Vista's budget, where would the money go? Move the sliders to show your priorities. </p>
-  <div class="card">
-    <div class="slider-row"><label>Streets &amp; infrastructure <span></span></label><input type="range" min="0" max="100" value="50"></div>
-    <div class="slider-row"><label>Public safety <span></span></label><input type="range" min="0" max="100" value="50"></div>
-    <div class="slider-row"><label>Parks &amp; recreation <span></span></label><input type="range" min="0" max="100" value="50"></div>
-    <div class="slider-row"><label>Downtown business support <span></span></label><input type="range" min="0" max="100" value="50"></div>
-    <div class="slider-row"><label>Housing &amp; homelessness services <span></span></label><input type="range" min="0" max="100" value="50"></div>
+  <div class="card"><form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Community Voice">
+    <div class="slider-row"><label>Streets &amp; infrastructure <span></span></label><input type="range" name="streets_infrastructure" min="0" max="100" value="50"></div>
+    <div class="slider-row"><label>Public safety <span></span></label><input type="range" name="public_safety" min="0" max="100" value="50"></div>
+    <div class="slider-row"><label>Parks &amp; recreation <span></span></label><input type="range" name="parks_recreation" min="0" max="100" value="50"></div>
+    <div class="slider-row"><label>Downtown business support <span></span></label><input type="range" name="downtown_business" min="0" max="100" value="50"></div>
+    <div class="slider-row"><label>Housing &amp; homelessness services <span></span></label><input type="range" name="housing_homelessness" min="0" max="100" value="50"></div>
     <p class="note">Aggregate results are shared so staff and council can see what the community values most.</p>
+    <button class="btn" type="submit">Send my priorities</button></form>
   </div>
 </section>
 
@@ -121,12 +122,12 @@ footer a{color:var(--gold)}
     <div id="join">
       <h2>Join the movement</h2>
       <form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Website form">
-        <label>Your name</label><input required>
-        <label>Email</label><input type="email" required>
-        <label>Phone (optional)</label><input type="tel">
+        <label>Your name</label><input name="name" required>
+        <label>Email</label><input name="email" type="email" required>
+        <label>Phone (optional)</label><input name="phone" type="tel">
         <label>I am a…</label>
-        <select><option>Resident</option><option>Business owner</option><option>Builder / developer</option><option>Investor / partner</option><option>Other</option></select>
-        <label>How would you like to contribute?</label><textarea rows="3"></textarea>
+        <select name="i_am_a"><option>Resident</option><option>Business owner</option><option>Builder / developer</option><option>Investor / partner</option><option>Other</option></select>
+        <label>How would you like to contribute?</label><textarea name="contribution" rows="3"></textarea>
         <button class="btn" type="submit">Join the movement</button>
         <p class="note">Sends to Patricia at patricia@vistalocal.zone.</p>
       </form>
@@ -134,12 +135,12 @@ footer a{color:var(--gold)}
     <div id="volunteer">
       <h2>Volunteer</h2>
       <form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Website form">
-        <label>Your name</label><input required>
-        <label>Email</label><input type="email" required>
-        <label>Phone (optional)</label><input type="tel">
+        <label>Your name</label><input name="name" required>
+        <label>Email</label><input name="email" type="email" required>
+        <label>Phone (optional)</label><input name="phone" type="tel">
         <label>Area of interest</label>
-        <select><option>Community outreach</option><option>Events</option><option>Business support</option><option>Research &amp; mapping</option><option>Other</option></select>
-        <label>Availability &amp; skills</label><textarea rows="3"></textarea>
+        <select name="area_of_interest"><option>Community outreach</option><option>Events</option><option>Business support</option><option>Research &amp; mapping</option><option>Other</option></select>
+        <label>Availability &amp; skills</label><textarea name="availability_skills" rows="3"></textarea>
         <button class="btn" type="submit">Sign up to volunteer</button>
         <p class="note">Sends to Patricia at patricia@vistalocal.zone.</p>
       </form>
@@ -151,10 +152,10 @@ footer a{color:var(--gold)}
   <h2>Contact</h2>
   <p class="lead">Questions, ideas, or a downtown project to talk about? Write to Patricia Stock, founder of Vista Rising.</p>
   <form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Website form">
-    <label>Your name</label><input required>
-    <label>Your email</label><input type="email" required>
-    <label>Subject</label><input>
-    <label>Your message</label><textarea rows="4" required></textarea>
+    <label>Your name</label><input name="name" required>
+    <label>Your email</label><input name="email" type="email" required>
+    <label>Subject</label><input name="subject">
+    <label>Your message</label><textarea name="message" rows="4" required></textarea>
     <button class="btn" type="submit">Send message</button>
     <p class="note">Sends to Patricia at patricia@vistalocal.zone.</p>
   </form>
