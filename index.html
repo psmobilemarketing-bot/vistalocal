@@ -50,6 +50,9 @@ footer a{color:var(--gold)}
 
 #google_translate_element select{font-size:15px;padding:8px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#fff;min-height:44px}
 #google_translate_element select option{color:#111}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 6px}
+.choice{display:flex!important;align-items:center;gap:10px;background:var(--cream);border:2px solid #e3d9c6;border-radius:12px;padding:14px;font-size:16px!important;cursor:pointer;min-height:52px}
+.choice input{width:auto!important;accent-color:var(--gold2);transform:scale(1.3)}
 @media (max-width:640px){
   body{font-size:17px}
   header{padding:12px 16px;justify-content:center;text-align:center}
@@ -82,8 +85,8 @@ footer a{color:var(--gold)}
     <a href="#voice">Community Voice</a>
     <a href="#investors">Investors</a>
     <a href="#join">Join</a>
-    <a href="#volunteer">Volunteer</a>
-    <a href="#contact">Contact</a>
+    <a href="#join">Volunteer</a>
+    <a href="#join">Contact</a>
     <a class="btn" href="#investors">Investor Brief</a>
     <span id="google_translate_element" aria-label="Translate this page / Traducir esta página"></span>
   </nav>
@@ -169,51 +172,30 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
-<section>
-  <div class="two">
-    <div id="join">
-      <h2>Join us</h2>
-      <p class="lead">Join the Vista Rising email list and be first to hear about downtown Vista, Community Voice, and local business spotlights. Eat local. Buy local. Grow local. Keep the funds local.</p>
-      <p class="lead">Want this for your city? Contact us at <a href="mailto:patricia@vistalocal.zone">patricia@vistalocal.zone</a> and we will help you get that started.</p>
-      <form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Join Us email list">
-        <label>Your name</label><input name="name" required>
-        <label>Email</label><input name="email" type="email" required>
-        <label>Phone (optional)</label><input name="phone" type="tel">
-        <label>I am a…</label>
-        <select name="i_am_a"><option>Resident</option><option>Business owner</option><option>Builder / developer</option><option>Investor / partner</option><option>Other</option></select>
-        <label>How would you like to contribute?</label><textarea name="contribution" rows="3"></textarea>
-        <button class="btn" type="submit">Join the movement</button>
-        <p class="note">Sends to Patricia at <a href="mailto:patricia@vistalocal.zone">patricia@vistalocal.zone</a></p>
-      </form>
+<section id="join">
+  <h2>Join us — one sign-up form</h2>
+  <p class="lead">One form for everything. Tell us how you want to be part of Vista Rising, and Patricia will get it directly.</p>
+  <p class="lead">Eat local. Buy local. Grow local. Keep the funds local. Want this for your city? Choose that below and we will help you get that started.</p>
+  <form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Join / Volunteer / Contribute / Talk">
+    <label>I want to…</label>
+    <div class="choice-grid">
+      <label class="choice"><input type="radio" name="i_want_to" value="Join the site / email list" checked> Join the site — email list</label>
+      <label class="choice"><input type="radio" name="i_want_to" value="Volunteer"> Volunteer</label>
+      <label class="choice"><input type="radio" name="i_want_to" value="Contribute"> Contribute</label>
+      <label class="choice"><input type="radio" name="i_want_to" value="Talk to Patricia"> Talk to Patricia</label>
+      <label class="choice"><input type="radio" name="i_want_to" value="Want this for my city"> Want this for my city</label>
     </div>
-    <div id="volunteer">
-      <h2>Volunteer</h2>
-      <form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Website form">
-        <label>Your name</label><input name="name" required>
-        <label>Email</label><input name="email" type="email" required>
-        <label>Phone (optional)</label><input name="phone" type="tel">
-        <label>Area of interest</label>
-        <select name="area_of_interest"><option>Community outreach</option><option>Events</option><option>Business support</option><option>Research &amp; mapping</option><option>Other</option></select>
-        <label>Availability &amp; skills</label><textarea name="availability_skills" rows="3"></textarea>
-        <button class="btn" type="submit">Sign up to volunteer</button>
-        <p class="note">Sends to Patricia at <a href="mailto:patricia@vistalocal.zone">patricia@vistalocal.zone</a></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <h2>Contact</h2>
-  <p class="lead">Questions, ideas, or a downtown project to talk about? Write to Patricia Stock, founder of Vista Rising.</p>
-  <form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Website form">
     <label>Your name</label><input name="name" required>
-    <label>Your email</label><input name="email" type="email" required>
-    <label>Subject</label><input name="subject">
-    <label>Your message</label><textarea name="message" rows="4" required></textarea>
-    <button class="btn" type="submit">Send message</button>
-    <p class="note">Sends to Patricia at <a href="mailto:patricia@vistalocal.zone">patricia@vistalocal.zone</a></p>
+    <label>Email</label><input name="email" type="email" required>
+    <label>Phone (optional)</label><input name="phone" type="tel">
+    <label>I am a…</label>
+    <select name="i_am_a"><option>Resident</option><option>Business owner</option><option>Builder / developer</option><option>Investor / partner</option><option>Another city</option><option>Other</option></select>
+    <label>Area of interest</label>
+    <select name="area_of_interest"><option>Community outreach</option><option>Events</option><option>Business support</option><option>Research &amp; mapping</option><option>Community Voice</option><option>Other</option></select>
+    <label>Your message</label><textarea name="message" rows="4" placeholder="How would you like to help, contribute, or what would you like to talk about?"></textarea>
+    <button class="btn" type="submit">Sign up</button>
+    <p class="note">Sends to Patricia at <a href="mailto:patricia@vistalocal.zone">patricia@vistalocal.zone</a> · <a href="tel:+17605959311">(760) 595-9311</a></p>
   </form>
-  <p class="note" style="margin-top:18px">Direct: <a href="mailto:patricia@vistalocal.zone">patricia@vistalocal.zone</a> · <a href="tel:+17605959311">(760) 595-9311</a></p>
 </section>
 
 <footer>
