@@ -109,14 +109,7 @@ footer a{color:var(--gold)}
     <div class="tag">Free guide</div>
     <h2>Get our free e-book: Keep the Funds Local</h2>
     <p class="lead">Sign up with your email and we will send you our free e-book, <strong>Keep the Funds Local</strong> — Vista Rising and downtown Vista's Opportunity Zone, eat local, buy local, grow local, and residents at the decision table. You will also join the Vista Rising email list — eat local, buy local, grow local, keep the funds local.</p>
-    <form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Lead capture — Keep the Funds Local e-book">
-      <label>Your name</label><input name="name" required>
-      <label>Email</label><input name="email" type="email" required>
-      <label>I am a…</label>
-      <select name="i_am_a"><option>Resident</option><option>Business owner</option><option>Builder / developer</option><option>Investor / partner</option><option>Another city</option><option>Other</option></select>
-      <button class="btn" type="submit">Send me the free e-book</button>
-      <p class="note">Sends to Patricia at <a href="mailto:patricia@vistalocal.zone">patricia@vistalocal.zone</a> — no spam — Vista Rising updates only.</p>
-    </form>
+    <form action="https://crm.zoho.com/crm/WebToLeadForm" method="POST" accept-charset="UTF-8"><input type="hidden" name="xnQsjsdp" value="36b2934fac0df40cde940f5a17a40c710d2635cad42e75e3c83c511fc64de2d9"><input type="hidden" name="xmIwtLD" value="d267bbd66cf57c95d49ef036bfa3d0db0e6c21ec7bddb1d7d33041c4d32dbd99e1399a57f06cc779f85fe0c06c57a2e3"><input type="hidden" name="actionType" value="TGVhZHM="><input type="hidden" name="returnURL" value="https://vistalocal.zone/#guide"><label>First name<input name="First Name" autocomplete="given-name" required></label><label>Last name<input name="Last Name" autocomplete="family-name" required></label><label>Email<input type="email" name="Email" autocomplete="email" required></label><label>Phone<input type="tel" name="Phone" autocomplete="tel"></label><label>Business / organization<input name="Company" placeholder="Your business — or write Resident" required></label><button class="btn" type="submit">Send me the free e-book</button><p class="note">Joins the Vista Rising list in our CRM. Questions? <a href="mailto:patricia@vistalocal.zone">patricia@vistalocal.zone</a> · <a href="tel:+17605959311">(760) 595-9311</a> — no spam, Vista Rising updates only.</p></form>
   </div>
 </section>
 
@@ -190,7 +183,7 @@ footer a{color:var(--gold)}
   <h2>Join us — one sign-up form</h2>
   <p class="lead">One form for everything. Tell us how you want to be part of Vista Rising, and Patricia will get it directly.</p>
   <p class="lead">Eat local. Buy local. Grow local. Keep the funds local. Want this for your city? Choose that below and we will help you get that started.</p>
-  <form action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Join / Volunteer / Contribute / Talk">
+  <form data-zoho-mirror="i_am_a" action="https://formspree.io/f/mqpbgzgq" method="POST"><input type="hidden" name="_subject" value="[VistaLocal] Join / Volunteer / Contribute / Talk">
     <label>I want to…</label>
     <div class="choice-grid">
       <label class="choice"><input type="radio" name="i_want_to" value="Join the site / email list" checked> Join the site — email list</label>
@@ -222,5 +215,8 @@ footer a{color:var(--gold)}
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,es',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},'google_translate_element');}
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+document.querySelectorAll('form[data-zoho-mirror]').forEach(function(f){f.addEventListener('submit',function(){try{var fd=new FormData(f);var name=(fd.get('name')||'').toString().trim().split(/\s+/);var p=new URLSearchParams();p.set('xnQsjsdp','36b2934fac0df40cde940f5a17a40c710d2635cad42e75e3c83c511fc64de2d9');p.set('xmIwtLD','d267bbd66cf57c95d49ef036bfa3d0db0e6c21ec7bddb1d7d33041c4d32dbd99e1399a57f06cc779f85fe0c06c57a2e3');p.set('actionType','TGVhZHM=');p.set('returnURL','https://vistalocal.zone/#guide');p.set('First Name',name[0]||'');p.set('Last Name',name.slice(1).join(' ')||name[0]||'Lead');p.set('Email',(fd.get('email')||'').toString());p.set('Phone',(fd.get('phone')||'').toString());p.set('Company',(fd.get(f.dataset.zohoMirror)||f.dataset.zohoCompany||'Lead').toString());fetch('https://crm.zoho.com/crm/WebToLeadForm',{method:'POST',mode:'no-cors',keepalive:true,body:p});}catch(e){}});});
+</script>
 </body>
 </html>
